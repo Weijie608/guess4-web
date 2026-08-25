@@ -1,0 +1,9 @@
+{
+  "name": "guess-four-best55-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/verify-strategy.mjs"
+  }
+}

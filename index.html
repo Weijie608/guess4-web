@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#16231e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Guess Four">
+    <meta name="description" content="Think of four different digits and let the computer find your code in at most seven guesses.">
+    <meta property="og:title" content="Guess Four — I’ll Find Your Code">
+    <meta property="og:description" content="A worst-case optimal four-digit Bulls and Cows strategy you can play in your browser.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Guess Four — I’ll Find Your Code">
+    <meta name="twitter:description" content="Think of four different digits. The computer will find them in at most seven guesses.">
+    <title>Guess Four — I’ll Find Your Code</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead" aria-labelledby="game-title">
+        <div class="brand-mark" aria-hidden="true">
+          <span>4</span>
+          <i></i>
+        </div>
+        <div class="masthead-copy">
+          <p class="eyebrow">Four digits · no repeats</p>
+          <h1 id="game-title">Think of a code.<br><em>I’ll find it.</em></h1>
+        </div>
+        <div class="step-card" aria-label="Current computer guess">
+          <span id="step-count">1</span>
+          <small>guess</small>
+        </div>
+      </header>
+
+      <section class="rules-card" aria-labelledby="rules-title">
+        <div>
+          <p id="rules-title" class="rules-title">Keep your secret to yourself</p>
+          <p>Choose exactly four different digits. A leading zero is allowed.</p>
+        </div>
+        <div class="rule-keys" aria-label="Feedback rules">
+          <span class="rule-key rule-r"><b>r</b> right place</span>
+          <span class="rule-key rule-s"><b>s</b> shared digits, including r</span>
+        </div>
+      </section>
+
+      <section class="game-card" aria-label="Computer guessing game">
+        <div class="game-meta">
+          <p id="status" class="status" role="status" aria-live="polite">Loading the strategy…</p>
+          <div class="candidate-pill" aria-label="Possible codes remaining">
+            <span id="candidate-count">5,040</span>
+            <small>possible</small>
+          </div>
+        </div>
+
+        <div class="guess-stage">
+          <p class="stage-label">My guess</p>
+          <div id="computer-guess" class="computer-guess" aria-live="polite" aria-label="Computer guess">
+            <span>–</span><span>–</span><span>–</span><span>–</span>
+          </div>
+        </div>
+
+        <form id="feedback-form" class="feedback-form" novalidate>
+          <div class="feedback-heading">
+            <div>
+              <p class="stage-label">Score this guess</p>
+              <p class="feedback-help">Tap one number in each row, then submit.</p>
+            </div>
+            <button id="clear-feedback" class="clear-button" type="button">Clear</button>
+          </div>
+
+          <fieldset>
+            <legend><span class="legend-token rule-r">r</span> Right digit, right place</legend>
+            <div id="r-choices" class="choice-row" role="group" aria-label="Choose r">
+              <button type="button" data-value="0" aria-pressed="false">0</button>
+              <button type="button" data-value="1" aria-pressed="false">1</button>
+              <button type="button" data-value="2" aria-pressed="false">2</button>
+              <button type="button" data-value="3" aria-pressed="false">3</button>
+              <button type="button" data-value="4" aria-pressed="false">4</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="legend-token rule-s">s</span> Shared digits, including r</legend>
+            <div id="s-choices" class="choice-row" role="group" aria-label="Choose s">
+              <button type="button" data-value="0" aria-pressed="false">0</button>
+              <button type="button" data-value="1" aria-pressed="false">1</button>
+              <button type="button" data-value="2" aria-pressed="false">2</button>
+              <button type="button" data-value="3" aria-pressed="false">3</button>
+              <button type="button" data-value="4" aria-pressed="false">4</button>
+            </div>
+          </fieldset>
+
+          <p id="feedback-error" class="feedback-error" aria-live="assertive"></p>
+          <button id="submit-feedback" class="primary-button" type="submit" disabled>Submit feedback</button>
+        </form>
+
+        <div id="result-panel" class="result-panel" hidden>
+          <p id="result-kicker" class="result-kicker">Code determined</p>
+          <div id="revealed-secret" class="revealed-secret" aria-label="The secret"></div>
+          <p id="result-copy" class="result-copy"></p>
+        </div>
+
+        <div class="game-actions">
+          <button id="new-game" class="text-button" type="button">Start over</button>
+        </div>
+      </section>
+
+      <section class="history-section" aria-labelledby="history-title">
+        <div class="section-heading">
+          <h2 id="history-title">Reasoning trail</h2>
+          <span id="history-caption">No feedback yet</span>
+        </div>
+        <ol id="history-list" class="history-list"></ol>
+      </section>
+
+      <footer>
+        <p>The best55 strategy runs entirely on this device. Your secret is never entered or transmitted.</p>
+      </footer>
+    </main>
+
+    <noscript>This game requires JavaScript.</noscript>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

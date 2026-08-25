@@ -1,0 +1,10 @@
+{
+  "name": "Guess Four — I'll Find Your Code",
+  "short_name": "Guess Four",
+  "description": "Think of four different digits and let the computer find your code in at most seven guesses.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3efe4",
+  "theme_color": "#16231e",
+  "lang": "en"
+}
